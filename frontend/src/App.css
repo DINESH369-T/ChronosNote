@@ -1,0 +1,140 @@
+/* =====================================
+   GLOBAL APPLICATION
+===================================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1e293b;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 32px 40px;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.app-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.brand-icon {
+    width: 55px;
+    height: 55px;
+    background: #4f46e5;
+    color: white;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-size: 30px;
+    color: #1e293b;
+}
+
+.brand-text p {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* =====================================
+   APPLICATION NAVIGATION
+===================================== */
+
+.app-navigation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 25px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #64748b;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.nav-item:hover {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.nav-item.active {
+    background: #2563eb;
+    color: white;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.app-footer {
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    .app-container {
+        padding: 20px 12px;
+    }
+
+    .brand-text h1 {
+        font-size: 23px;
+    }
+
+    .brand-text p {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .nav-item {
+        flex: 1;
+        justify-content: center;
+        padding: 11px 8px;
+        font-size: 12px;
+    }
+
+    .app-navigation {
+        gap: 5px;
+    }
+}

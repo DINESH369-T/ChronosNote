@@ -1,0 +1,537 @@
+/* =====================================
+   CALENDAR CARD
+===================================== */
+.calendar-wrapper {
+    width: 100%;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+.calendar-heading {
+    margin-bottom: 28px;
+}
+
+.calendar-heading h2 {
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0;
+    color: #1e293b;
+}
+
+.calendar-heading p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* =====================================
+   REACT BIG CALENDAR
+===================================== */
+
+.chronos-calendar {
+    width: 100%;
+}
+
+/* Toolbar */
+
+.chronos-calendar .rbc-toolbar {
+    margin-bottom: 25px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.chronos-calendar .rbc-toolbar-label {
+    font-size: 23px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.chronos-calendar .rbc-toolbar button {
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    background: white;
+    padding: 9px 14px;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.chronos-calendar .rbc-toolbar button:hover {
+    background: #f1f5f9;
+}
+
+.chronos-calendar .rbc-toolbar button.rbc-active {
+    background: #4f46e5;
+    color: white;
+    border-color: #4f46e5;
+    box-shadow: none;
+}
+
+/* Calendar outer border */
+
+.chronos-calendar .rbc-month-view {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Weekday names */
+
+.chronos-calendar .rbc-header {
+    padding: 14px 8px;
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Grid lines */
+
+.chronos-calendar .rbc-day-bg {
+    border-left: 1px solid #e2e8f0;
+}
+
+.chronos-calendar .rbc-day-bg:first-child {
+    border-left: none;
+}
+
+.chronos-calendar .rbc-month-row {
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Date numbers */
+
+.chronos-calendar .rbc-date-cell {
+    text-align: center;
+    padding: 10px 4px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* Today's date */
+
+.chronos-calendar .rbc-today {
+    background: #eef2ff;
+}
+
+/* Date hover */
+
+.chronos-calendar .rbc-day-bg:hover {
+    background: #f8fafc;
+}
+
+/* Events */
+
+.chronos-calendar .rbc-event {
+    background: #4f46e5;
+    border: none;
+    border-radius: 5px;
+    padding: 4px 6px;
+    overflow: visible;
+}
+
+.chronos-calendar .rbc-event:focus {
+    outline: 2px solid #818cf8;
+}
+
+/* Week and day views */
+
+.chronos-calendar .rbc-time-view {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.chronos-calendar .rbc-time-header {
+    background: #f8fafc;
+}
+
+.chronos-calendar .rbc-timeslot-group {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* =====================================
+   EVENT MANAGEMENT
+===================================== */
+
+.chronos-calendar .rbc-event {
+    background: #4f46e5;
+    border: none;
+    border-radius: 5px;
+    padding: 4px 6px;
+    overflow: visible;
+}
+
+.chronos-event-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+}
+
+.chronos-event-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+}
+
+/* Edit and delete icons */
+
+.chronos-event-actions {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+}
+
+.chronos-calendar .rbc-event:hover .chronos-event-actions,
+.chronos-calendar .rbc-event:focus-within .chronos-event-actions {
+    opacity: 1;
+    visibility: visible;
+}
+
+.chronos-event-action {
+    width: 23px;
+    height: 23px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chronos-event-action:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* =====================================
+   MODAL
+===================================== */
+
+.chronos-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.chronos-modal {
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+}
+
+.chronos-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.chronos-modal-header h2,
+.chronos-delete-modal h2 {
+    margin: 0;
+    font-size: 23px;
+    color: #1e293b;
+}
+
+.chronos-close-button {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    color: #64748b;
+    cursor: pointer;
+}
+
+/* Form fields */
+
+.chronos-modal form label {
+    display: block;
+    margin: 14px 0 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.chronos-modal input,
+.chronos-modal textarea,
+.chronos-modal select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1e293b;
+    background: white;
+    outline: none;
+}
+
+.chronos-modal input:focus,
+.chronos-modal textarea:focus,
+.chronos-modal select:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.chronos-modal textarea {
+    resize: vertical;
+}
+
+.chronos-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.chronos-form-row > div {
+    min-width: 0;
+}
+
+/* Modal buttons */
+
+.chronos-modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.chronos-modal-buttons button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.chronos-save-button {
+    background: #4f46e5;
+    color: white;
+}
+
+.chronos-save-button:hover {
+    background: #4338ca;
+}
+
+.chronos-cancel-button {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.chronos-delete-button {
+    background: #dc2626;
+    color: white;
+}
+
+.chronos-delete-button:hover {
+    background: #b91c1c;
+}
+
+/* Event details */
+
+.chronos-event-details h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    color: #4f46e5;
+}
+
+.chronos-event-details > p {
+    color: #64748b;
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+.chronos-detail-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.chronos-detail-item strong {
+    color: #475569;
+}
+
+.chronos-detail-item span {
+    color: #1e293b;
+    text-align: right;
+}
+
+/* Delete confirmation */
+
+.chronos-delete-modal > p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+/* =====================================
+   BROWSER NOTIFICATIONS
+===================================== */
+
+.notification-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+.notification-button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.notification-button:hover {
+    background: #1d4ed8;
+}
+
+.notification-status {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.notification-status.enabled {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.notification-status.denied {
+    color: #dc2626;
+}
+
+/* =====================================
+   CALENDAR AND TASK INTEGRATION
+===================================== */
+
+.chronos-calendar-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 18px 0;
+    font-size: 13px;
+    color: #555;
+}
+
+.chronos-calendar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.chronos-calendar-legend i {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+}
+
+.legend-event {
+    background: #7c3aed;
+}
+
+.legend-task {
+    background: #2563eb;
+}
+
+.legend-completed {
+    background: #16a34a;
+}
+
+.chronos-task-event {
+    font-weight: 600;
+}
+
+.chronos-task-event .chronos-event-title {
+    color: #fff;
+}
+
+.rbc-event {
+    overflow: hidden;
+}
+
+.rbc-event-content {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    .calendar-wrapper {
+        padding: 15px;
+    }
+
+    .chronos-calendar .rbc-toolbar {
+        justify-content: center;
+    }
+
+    .chronos-calendar .rbc-toolbar-label {
+        font-size: 19px;
+        flex-basis: 100%;
+        order: -1;
+        text-align: center;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .chronos-modal {
+        padding: 20px;
+    }
+
+    .chronos-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .chronos-event-actions {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .chronos-detail-item {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .chronos-detail-item span {
+        text-align: left;
+    }
+}
